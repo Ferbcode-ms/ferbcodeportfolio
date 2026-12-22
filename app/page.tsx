@@ -6,8 +6,8 @@ import About from "@/components/about/About";
 import ProjectShowcase from "@/components/project/ProjectShowcase";
 import AllWork from "@/components/work/AllWork";
 import Footer from "@/components/footer/Footer";
-import SoundToggle from "@/components/hero/SoundToggle";
 import MascotEngine from "@/components/mascot/MascotEngine";
+import Preloader from "@/components/Preloader";
 import { getPublishedProjects } from "@/lib/projectsData";
 import { getSiteContent } from "@/lib/siteContent";
 import {
@@ -57,7 +57,6 @@ async function HomeContent() {
         ownerName={siteContent.hero.name}
         availability={siteContent.hero.availability}
       />
-      <SoundToggle />
       <MascotEngine />
     </>
   );
@@ -66,6 +65,7 @@ async function HomeContent() {
 export default function Home() {
   return (
     <main className="relative min-h-screen w-full bg-[#fbfbf8]">
+      <Preloader />
       <Suspense fallback={<div className="min-h-screen bg-[#2261e9]" />}>
         <HomeContent />
       </Suspense>

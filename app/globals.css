@@ -30,6 +30,17 @@
   font-family: var(--font-display);
 }
 
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
@@ -183,24 +194,6 @@ body {
 .admin-btn-secondary:hover {
   background-color: color-mix(in srgb, var(--color-ink) 5%, transparent);
   border-color: var(--color-ink);
-}
-
-/* Fixed Sound Toggle Button (Bottom Right) */
-.sound-toggle {
-  position: fixed !important;
-  right: 1rem !important;
-  bottom: 1rem !important;
-  z-index: 50 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-@media (min-width: 48rem) {
-  .sound-toggle {
-    right: 1.5rem !important;
-    bottom: 1.5rem !important;
-  }
 }
 
 /* Mascot Resting Badge Medallion Styles (only visible in All Work) */
@@ -394,4 +387,88 @@ body {
   translate: 6px 6px;
   background: var(--dither);
   background-position: 0 100%;
+}
+
+/* GPU-composited Preloader Animations (runs off main thread for 60/120fps) */
+@keyframes preloader-mark-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes preloader-mark-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes preloader-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloader-curtain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.preloader-curtain {
+  animation: preloader-curtain 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.78s forwards;
+  will-change: transform;
+}
+
+.preloader-mark {
+  animation:
+    preloader-mark-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both,
+    preloader-mark-out 0.28s cubic-bezier(0.4, 0, 1, 1) 0.62s forwards;
+  will-change: transform, opacity;
+}
+
+.preloader-bar {
+  transform-origin: left center;
+  animation: preloader-bar 0.65s cubic-bezier(0.65, 0, 0.35, 1) 0.08s both;
+  will-change: transform;
+}
+
+@keyframes page-transition-wipe {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.page-transition {
+  animation: page-transition-wipe 0.6s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-curtain,
+  .preloader-mark,
+  .preloader-bar {
+    animation: none !important;
+  }
+  .page-transition {
+    display: none !important;
+  }
 }

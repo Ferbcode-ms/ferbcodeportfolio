@@ -18,6 +18,9 @@ export default function About({ content }: { content: AboutContent }) {
   const words = content.biography.trim().split(/\s+/).filter(Boolean);
 
   useEffect(() => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
     if (typeof window !== "undefined") {
       gsap.registerPlugin(ScrollTrigger);
     }
@@ -45,14 +48,14 @@ export default function About({ content }: { content: AboutContent }) {
           stagger: 0.08,
           ease: "none",
           scrollTrigger: {
-            trigger: sectionRef.current,
+            trigger: scope,
             start: isDesktop ? "top top" : "top 50%",
             end: isDesktop ? "bottom bottom" : "bottom 50%",
             scrub: true,
           },
         }
       );
-    }, sectionRef);
+    }, scope);
 
     return () => {
       ctx.revert();

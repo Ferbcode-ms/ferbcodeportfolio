@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Space_Grotesk } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
+import PageTransition from "@/components/PageTransition";
 import { getSiteUrl, SITE_BRAND } from "@/lib/seo";
 import "./globals.css";
 
@@ -88,6 +89,7 @@ export default function RootLayout({
       <body className="min-h-full bg-[#2261e9] text-[#fbfbf8] overflow-x-hidden">
         <Suspense fallback={null}>
           <SmoothScroll />
+          <PageTransition />
         </Suspense>
         {children}
       </body>

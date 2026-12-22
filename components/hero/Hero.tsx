@@ -9,14 +9,17 @@ export default function Hero({ content }: { content: HeroContent }) {
   const headlineWords = content.headline.trim().split(/\s+/).filter(Boolean);
 
   useEffect(() => {
+    const scope = heroRef.current;
+    if (!scope) return;
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     // Entrance animations matching sebg.ch timing
     const ctx = gsap.context(() => {
-      const words = heroRef.current?.querySelectorAll(".reveal-word");
-      const buttons = heroRef.current?.querySelectorAll(".reveal-btn");
+      const words = scope.querySelectorAll(".reveal-word");
+      const buttons = scope.querySelectorAll(".reveal-btn");
 
       if (prefersReducedMotion) {
         if (words) gsap.set(words, { yPercent: 0, opacity: 1 });
@@ -46,7 +49,7 @@ export default function Hero({ content }: { content: HeroContent }) {
           clearProps: "translate,opacity",
         });
       }
-    }, heroRef);
+    }, scope);
 
     return () => {
       ctx.revert();

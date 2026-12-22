@@ -23,7 +23,8 @@ export default function ProjectShowcase({
   const [activeLine, setActiveLine] = useState(0);
 
   useEffect(() => {
-    if (!project) return;
+    const scope = sectionRef.current;
+    if (!project || !scope) return;
     if (typeof window !== "undefined") {
       gsap.registerPlugin(ScrollTrigger);
     }
@@ -37,7 +38,7 @@ export default function ProjectShowcase({
       if (!prefersReducedMotion) {
         const entryTl = gsap.timeline({
           scrollTrigger: {
-            trigger: sectionRef.current,
+            trigger: scope,
             start: "top bottom",
             end: "top top",
             scrub: true,
@@ -73,7 +74,7 @@ export default function ProjectShowcase({
       }
 
       // 2. Responsive Line Triggers orchestrating screen slides and device switching
-      const lineElements = sectionRef.current?.querySelectorAll<HTMLElement>("[data-line]");
+      const lineElements = scope.querySelectorAll<HTMLElement>("[data-line]");
       if (!lineElements || lineElements.length === 0) return;
 
       const mm = gsap.matchMedia();
@@ -168,7 +169,7 @@ export default function ProjectShowcase({
           });
         }
       }
-    }, sectionRef);
+    }, scope);
 
     return () => {
       ctx.revert();
@@ -478,6 +479,7 @@ export default function ProjectShowcase({
                               src={mobileFlipSlide}
                               alt={`${project.title} mobile preview`}
                               fill
+                              sizes="(min-width: 768px) 18vw, 35vw"
                               className="object-cover object-top"
                             />
                           )}

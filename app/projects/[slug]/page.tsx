@@ -13,7 +13,6 @@ import {
   buildCreativeWorkSchema,
   SITE_BRAND,
 } from "@/lib/seo";
-import SoundToggle from "@/components/hero/SoundToggle";
 import MascotEngine from "@/components/mascot/MascotEngine";
 
 interface PageProps {
@@ -544,8 +543,7 @@ async function ProjectDetailContent({
         )}
       </div>
 
-      {/* Floating Sound Toggle and Interactive Sikh Mascot */}
-      <SoundToggle />
+      {/* Floating Interactive Mascot */}
       <MascotEngine />
     </main>
   );
